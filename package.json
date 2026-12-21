@@ -1,6 +1,6 @@
 {
   "name": "promo-blocker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Keep self-promotion (agency pitches, SEO/backlink offers, cold outreach) out of your inbox and website forms. Rules + Cloudflare Workers AI, with a drop-in Email Worker.",
   "type": "module",
   "main": "./dist/index.js",

@@ -15,7 +15,14 @@
  * one pitch through.
  */
 import { RULES, RULES_CERTAIN_THRESHOLD, RULES_ONLY_THRESHOLD, scoreRules } from "./rules.js";
-export const DEFAULT_MODEL = "@cf/meta/llama-3.1-8b-instruct";
+/** Tried in order. All current Workers AI chat models as of December 2026. */
+export const DEFAULT_MODELS = [
+    "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "@cf/mistralai/mistral-small-3.1-24b-instruct",
+];
+/** @deprecated use DEFAULT_MODELS */
+export const DEFAULT_MODEL = DEFAULT_MODELS[0];
 const MAX_CHARS = 4000;
 const SYSTEM = (context) => [
     `You screen messages that arrive at ${context}.`,
@@ -76,21 +83,28 @@ export async function classify(input, opts = {}) {
         return byRules("Empty message");
     if (score >= RULES_CERTAIN_THRESHOLD || !opts.ai)
         return byRules();
-    try {
-        const reply = await withTimeout(opts.ai.run(opts.model ?? DEFAULT_MODEL, {
-            messages: [
-                { role: "system", content: SYSTEM(opts.context ?? "a small business's inbox") },
-                { role: "user", content: `${input.from ? `From: ${input.from}\n` : ""}${body}` },
-            ],
-            max_tokens: 80,
-            temperature: 0,
-        }), opts.timeoutMs ?? 8000);
-        const v = parseModelReply(reply);
-        if (!v)
-            return byRules("Model reply unreadable; rules decided");
-        return { ...v, reason: v.reason || (v.promo ? "Looks like self-promotion" : "Looks genuine"), signals, score, by: "ai" };
+    const models = Array.isArray(opts.model) ? opts.model : opts.model ? [opts.model] : DEFAULT_MODELS;
+    const failures = [];
+    for (const model of models) {
+        try {
+            const reply = await withTimeout(opts.ai.run(model, {
+                messages: [
+                    { role: "system", content: SYSTEM(opts.context ?? "a small business's inbox") },
+                    { role: "user", content: `${input.from ? `From: ${input.from}\n` : ""}${body}` },
+                ],
+                max_tokens: 80,
+                temperature: 0,
+            }), opts.timeoutMs ?? 8000);
+            const v = parseModelReply(reply);
+            if (!v) {
+                failures.push(`${model}: unreadable reply`);
+                continue;
+            }
+            return { ...v, reason: v.reason || (v.promo ? "Looks like self-promotion" : "Looks genuine"), signals, score, by: "ai" };
+        }
+        catch (e) {
+            failures.push(`${model}: ${e instanceof Error ? e.message.slice(0, 120) : "error"}`);
+        }
     }
-    catch (e) {
-        return byRules(`Model unavailable (${e instanceof Error ? e.message : "error"}); rules decided`);
-    }
+    return byRules(`Model unavailable (${failures.join("; ")}); rules decided`);
 }

@@ -68,3 +68,19 @@ describe("classify with AI", () => {
     expect(v.by).toBe("rules");
   });
 });
+
+describe("model fallback", () => {
+  it("tries the next model when one is retired", async () => {
+    const seen: string[] = [];
+    const ai: AiLike = {
+      async run(model) {
+        seen.push(model);
+        if (seen.length === 1) throw new Error("5028: model was deprecated");
+        return { response: '{"promo": true, "confidence": 0.8, "reason": "Studio pitching its services"}' };
+      },
+    };
+    const v = await classify({ text: SOFT_PITCH }, { ai, model: ["old-model", "new-model"] });
+    expect(seen).toEqual(["old-model", "new-model"]);
+    expect(v).toMatchObject({ promo: true, by: "ai" });
+  });
+});

@@ -74,7 +74,7 @@ Without an `ai` option, `classify()` uses the rules alone. That works anywhere, 
 | Option | Where | What it does |
 | --- | --- | --- |
 | `ai` | both | Anything with Workers AI's `run(model, input)` method. Omit it to use rules only. |
-| `model` | `classify` | Workers AI model. Default `@cf/meta/llama-3.1-8b-instruct`. |
+| `model` | `classify` | Workers AI model, or a list tried in order. Default `DEFAULT_MODELS` (Llama 3.3 70B fast, then Llama 4 Scout, then Mistral Small 3.1), so one retired model doesn't switch the AI off. |
 | `context` | `classify` | One sentence about where messages arrive. This helps the model tell a customer from a pitch. |
 | `rules` | `classify` | Your own rule list. Start from `RULES` and add or remove patterns. |
 | `timeoutMs` | `classify` | How long to wait for the model before the rules decide. Default 8000. |

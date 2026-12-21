@@ -12,7 +12,7 @@
  * Made by Ready, Fire, Aim! (https://readyfireaim.co). MIT licensed.
  */
 
-export { classify, DEFAULT_MODEL } from "./classify.js";
+export { classify, DEFAULT_MODEL, DEFAULT_MODELS } from "./classify.js";
 export type { AiLike, ClassifyInput, ClassifyOptions, Verdict } from "./classify.js";
 export { createEmailHandler, DEFAULT_ALLOW } from "./email.js";
 export type { BlockedEmail, EmailHandlerOptions, IncomingEmail } from "./email.js";

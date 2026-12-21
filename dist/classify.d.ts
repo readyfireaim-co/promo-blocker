@@ -29,8 +29,11 @@ export interface ClassifyInput {
 export interface ClassifyOptions {
     /** e.g. env.AI in a Cloudflare Worker. Omit to use rules only. */
     ai?: AiLike;
-    /** Workers AI text model. Any chat model that follows instructions will do. */
-    model?: string;
+    /**
+     * Workers AI text model(s), tried in order until one answers. Cloudflare retires models from
+     * time to time; with a list, one retirement doesn't silently turn the AI layer off.
+     */
+    model?: string | string[];
     /**
      * One sentence about where the message arrived, so the model knows what "genuine" looks
      * like. e.g. "the contact inbox of a marketplace where clients hire developers".
@@ -55,6 +58,9 @@ export interface Verdict {
     /** What made the decision. */
     by: "rules" | "ai";
 }
-export declare const DEFAULT_MODEL = "@cf/meta/llama-3.1-8b-instruct";
+/** Tried in order. All current Workers AI chat models as of December 2026. */
+export declare const DEFAULT_MODELS: string[];
+/** @deprecated use DEFAULT_MODELS */
+export declare const DEFAULT_MODEL: string;
 /** Decides whether a message is self-promotion. Never throws. */
 export declare function classify(input: ClassifyInput, opts?: ClassifyOptions): Promise<Verdict>;
