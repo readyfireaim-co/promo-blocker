@@ -1,0 +1,48 @@
+{
+  "name": "promo-blocker",
+  "version": "1.0.0",
+  "description": "Keep self-promotion (agency pitches, SEO/backlink offers, cold outreach) out of your inbox and website forms. Rules + Cloudflare Workers AI, with a drop-in Email Worker.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "spam",
+    "self-promotion",
+    "email",
+    "cloudflare",
+    "workers-ai",
+    "email-routing",
+    "contact-form",
+    "moderation"
+  ],
+  "author": "Ready, Fire, Aim! <hello@readyfireaim.co> (https://readyfireaim.co)",
+  "license": "MIT",
+  "homepage": "https://github.com/readyfireaim-co/promo-blocker#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/readyfireaim-co/promo-blocker.git"
+  },
+  "dependencies": {
+    "postal-mime": "^2.7.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

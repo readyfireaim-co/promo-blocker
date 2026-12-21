@@ -1,0 +1,11 @@
+{
+  "name": "promo-blocker",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  "vars": {
+    "FORWARD_TO": "you@gmail.com",
+    "QUARANTINE_TO": "",
+    "ALLOW": ""
+  }
+}

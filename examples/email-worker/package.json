@@ -1,0 +1,8 @@
+{
+  "name": "promo-blocker-email-worker",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy" },
+  "dependencies": { "promo-blocker": "github:readyfireaim-co/promo-blocker" },
+  "devDependencies": { "wrangler": "^4" }
+}
